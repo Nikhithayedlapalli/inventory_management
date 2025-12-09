@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products - Clothing Store</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body{
+      font-family:'Poppins', sans-serif;
+      background:#f5f6fa;
+      background: url("https://t3.ftcdn.net/jpg/03/81/44/16/360_F_381441626_xOCtuiybzDkUoIOBjQv2I58viMhSf5FS.jpg") no-repeat center center fixed;
+  background-size: cover;
+    }
+
+    .product-card{
+      border-radius:12px;
+      padding:15px;
+      background:white;
+      box-shadow:0 4px 15px rgba(0,0,0,0.08);
+      transition:0.3s;
+      height:100%;
+    }
+
+    .product-card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 10px 28px rgba(0,0,0,0.18);
+    }
+
+    .product-card img{
+      border-radius:10px;
+      height:230px;
+      object-fit:cover;
+      width:100%;
+    }
+
+    .btn-add{
+      width:100%;
+      font-weight:600;
+      border-radius:8px;
+      background:#ff6f00;
+      border:none;
+    }
+
+    .btn-add:hover{
+      background:#e85d00;
+    }
+
+    .qty{
+      font-size:13px;
+      color:#444;
+      margin-top:-5px;
+      margin-bottom:8px;
+    }
+
+    /* Section headings */
+    .section-title{
+      margin-top:40px;
+      margin-bottom:20px;
+      font-size:1.5rem;
+    }
+
+    /* Brands marquee container */
+    #brands .brand-marquee{
+      background:white;
+      border-radius:10px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.08);
+      padding:15px;
+      overflow:hidden;
+    }
+
+    #brands .brand-marquee img{
+      height:80px;
+      margin:0 40px;
+    }
+
+    /* Responsive fixes */
+    @media(max-width:768px){
+      .product-card img{
+        height:200px;
+      }
+      .section-title{
+        font-size:1.3rem;
+      }
+      #brands .brand-marquee img{
+        height:60px;
+        margin:0 20px;
+      }
+    }
+
+    @media(max-width:576px){
+      .product-card img{
+        height:180px;
+      }
+      .btn-add{
+        font-size:14px;
+      }
+      .section-title{
+        font-size:1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container my-5">
+
+  <h2 class="text-center fw-bold mb-5">Our Products</h2>
+
+  <!-- ================= MEN SECTION ================= -->
+  <div class="row">
+    <div class="col-12">
+      <h4 class="fw-bold section-title">👕 Men's Collection</h4>
+    </div>
+
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+      <div class="product-card text-center">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBPFJx6qQgf_IbYiG1duEgIYWv5ZZCaIMroQ&s">
+        <h5 class="mt-3">Men Casual Shirt</h5>
+        <p class="qty">Available: 45 pcs</p>
+        <p class="text-muted">₹12999</p>
+        <a href="./cart.html"><button class="btn btn-add">Add to Cart</button></a>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+      <div class="product-card text-center">
+        <img src="https://sc04.alicdn.com/kf/Hfe431f5716574f128786e64f5d88d77bu.jpg">
+        <h5 class="mt-3">Men Oversized T-Shirt</h5>
+        <p class="qty">Available: 60 pcs</p>
+        <p class="text-muted">₹599</p>
+        <a href="./cart.html"><button class="btn btn-add">Add to Cart</button></a>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+      <div class="product-card text-center">
+        <img src="https://www.jeanswholesaler.in/2648-large_default/mens-regular-fit-6-colour-set-cotton-trouser-wj-0012.jpg">
+        <h5 class="mt-3">Men Formal Pants</h5>
+        <p class="qty">Available: 30 pcs</p>
+        <p class="text-muted">₹9999</p>
+        <a href="./cart.html"><button class="btn btn-add">Add to Cart</button></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= WOMEN SECTION ================= -->
+  <div class="row">
+    <div class="col-12">
+      <h4 class="fw-bold section-title">👗 Women's Collection</h4>
+    </div>
+
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+      <div class="product-card text-center">
+        <img src="https://i.pinimg.com/736x/d7/c4/2e/d7c42e649f4a166f7f92a7b3d5518a7f.jpg">
+        <h5 class="mt-3">Women Printed Kurti</h5>
+        <p class="qty">Available: 25 pcs</p>
+        <p class="text-muted">₹6599</p>
+        <a href="./cart.html"><button class="btn btn-add">Add to Cart</button></a>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+      <div class="product-card text-center">
+        <img src="https://img.drz.lazcdn.com/static/bd/p/18d3f44fa85412940d79851ff1c7b158.jpg_720x720q80.jpg">
+        <h5 class="mt-3">Western Top</h5>
+        <p class="qty">Available: 18 pcs</p>
+        <p class="text-muted">₹1749</p>
+        <a href="./cart.html"><button class="btn btn-add">Add to Cart</button></a>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+      <div class="product-card text-center">
+        <img src="https://www.pothys.com/cdn/shop/files/Final.jpg?v=1738758184">
+        <h5 class="mt-3">Soft Silk Saree</h5>
+        <p class="qty">Available: 12 pcs</p>
+        <p class="text-muted">₹2999</p>
+        <a href="./cart.html"><button class="btn btn-add">Add to Cart</button></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= KIDS SECTION ================= -->
+  <div class="row">
+    <div class="col-12">
+      <h4 class="fw-bold section-title">🧒 Kids Wear</h4>
+    </div>
+
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+      <div class="product-card text-center">
+        <img src="https://www.pinkblueindia.com/wp-content/uploads/2024/11/Kids-party-wear-structured-dress-girls.jpg">
+        <h5 class="mt-3">Kids Party Frock</h5>
+        <p class="qty">Available: 40 pcs</p>
+        <p class="text-muted">₹5949</p>
+        <a href="./cart.html"><button class="btn btn-add">Add to Cart</button></a>
+      </div>
+    </div>
+
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+      <div class="product-card text-center">
+        <img src="https://m.media-amazon.com/images/I/71AV72fDZjL._SX569_.jpg">
+        <h5 class="mt-3">Cartoon T-Shirt</h5>
+        <p class="qty">Available: 50 pcs</p>
+        <p class="text-muted">₹8999</p>
+        <a href="./cart.html"><button class="btn btn-add">Add to Cart</button></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= WINTER SECTION ================= -->
+  <div class="row">
+    <div class="col-12">
+      <h4 class="fw-bold section-title">🧥 Winter Collection</h4>
+    </div>
+
+    <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+      <div class="product-card text-center">
+        <img src="https://st2.depositphotos.com/1000829/6357/i/950/depositphotos_63572311-stock-photo-two-children-playing-with-snow.jpg">
+        <h5 class="mt-3">Winter Jacket</h5>
+        <p class="qty">Available: 32 pcs</p>
+        <p class="text-muted">₹4999</p>
+        <a href="./cart.html"><button class="btn btn-add">Add to Cart</button></a>
+      </div>
+    </div>
+  </div>
+
+ <!-- BRANDS SECTION -->
+<section id="brands" class="container mt-5">
+  <h2 class="mb-3">🛍️ Clothing Brands</h2>
+  <div class="brand-marquee overflow-hidden position-relative" style="height:100px;">
+    <div class="brand-track d-flex align-items-center" style="animation: scroll 20s linear infinite;">
+      <img src="https://mir-s3-cdn-cf.behance.net/projects/808/4d5885229283817.Y3JvcCwzNDUzLDI3MDEsNjc1LDA.png" />
+      <img src="https://unlimitedstores.vmartretail.com/vmarts/images/unlimited-logo.png" />
+      <img src="https://pnghdpro.com/wp-content/themes/pnghdpro/download/social-media-and-brands/westside-logo-hd.png" />
+      <img src="https://img.freepik.com/free-vector/hand-drawn-clothing-store-logo-design_23-2149577874.jpg" />
+      <img src="https://www.kochi.lulumall.in/wp-content/uploads/2024/12/Untitled-6-1.png" />
+      <img src="https://cdn.shopify.com/s/files/1/0623/4754/2777/files/5D9160A7-D85B-4BF0-BF2B-D5A6930A2179.png?v=1646459045" />
+      <img src="https://mir-s3-cdn-cf.behance.net/projects/404/b18564234037863.Y3JvcCwzMTcxLDI0ODEsMTY0LDA.jpg" />
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiuisfA_LJXr_KFgFkyWqhiVj4YdZPSvM6RA&s" />
+      <img src="https://i.pinimg.com/736x/a4/48/66/a448663f61e275ec5b8b6f4fe7d114c3.jpg" />
+      <!-- Repeat images for continuous scroll -->
+      <img src="https://mir-s3-cdn-cf.behance.net/projects/808/4d5885229283817.Y3JvcCwzNDUzLDI3MDEsNjc1LDA.png" />
+      <img src="https://unlimitedstores.vmartretail.com/vmarts/images/unlimited-logo.png" />
+      <img src="https://pnghdpro.com/wp-content/themes/pnghdpro/download/social-media-and-brands/westside-logo-hd.png" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .brand-marquee img{
+    height:80px;
+    margin:0 40px;
+  }
+
+  @keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @media(max-width:768px){
+    .brand-marquee img{
+      height:60px;
+      margin:0 20px;
+    }
+  }
+
+  @media(max-width:576px){
+    .brand-marquee img{
+      height:50px;
+      margin:0 15px;
+    }
+  }
+</style>
+
+
+</div>
+
+</body>
+</html>

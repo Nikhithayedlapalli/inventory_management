@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Orders</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body{
+      background:#f5f6fa;
+      font-family:'Poppins', sans-serif;
+      background: url("https://img.freepik.com/free-vector/watercolour-green-background_78370-1882.jpg?semt=ais_hybrid&w=740&q=80") no-repeat center center fixed;
+  background-size: cover;
+    }
+    .order-card{
+      background:white;
+      border-radius:12px;
+      padding:20px;
+      box-shadow:0 3px 12px rgba(0,0,0,0.1);
+      transition:0.3s;
+    }
+    .order-card:hover{
+      transform:translateY(-4px);
+      box-shadow:0 5px 18px rgba(0,0,0,0.15);
+    }
+    .order-img{
+      width:110px;
+      height:120px;
+      border-radius:10px;
+      object-fit:cover;
+    }
+    .status-box{
+      padding:6px 12px;
+      border-radius:8px;
+      font-size:13px;
+      color:white;
+      font-weight:600;
+      display:inline-block;
+    }
+    .delivered{ background:#2e7d32; }
+    .shipped{ background:#0277bd; }
+    .processing{ background:#ff6f00; }
+    .cancelled{ background:#c62828; }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">My Orders</a>
+  </div>
+</nav>
+
+<div class="container py-5">
+  <h2 class="fw-bold text-center mb-4">Order History</h2>
+
+  <div class="row gy-4">
+
+    <!-- Delivered -->
+    <div class="col-12">
+      <div class="order-card d-flex gap-3 align-items-center">
+        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b" class="order-img">
+
+        <div class="flex-grow-1">
+          <h5 class="fw-bold mb-1">Men's Casual Shirt</h5>
+          <p class="text-muted mb-1">Size: L | Qty: 10</p>
+          <span class="status-box delivered">Delivered</span>
+        </div>
+
+        <p class="fw-bold">₹8999</p>
+      </div>
+    </div>
+
+    <!-- Shipped -->
+    <div class="col-12">
+      <div class="order-card d-flex gap-3 align-items-center">
+        <img src="https://images.unsplash.com/photo-1551024739-78e9d60c45ca" class="order-img">
+
+        <div class="flex-grow-1">
+          <h5 class="fw-bold mb-1">Women's Kurti</h5>
+          <p class="text-muted mb-1">Size: M | Qty: 20</p>
+          <span class="status-box shipped">Shipped</span>
+        </div>
+
+        <p class="fw-bold">₹7998</p>
+      </div>
+    </div>
+
+    <!-- Processing -->
+    <div class="col-12">
+      <div class="order-card d-flex gap-3 align-items-center">
+        <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb" class="order-img">
+
+        <div class="flex-grow-1">
+          <h5 class="fw-bold mb-1">Kids Winter Jacket</h5>
+          <p class="text-muted mb-1">Size: 6 Years | Qty: 30</p>
+          <span class="status-box processing">Processing</span>
+        </div>
+
+        <p class="fw-bold">₹13999</p>
+      </div>
+    </div>
+    <div class="col-12">
+      <div class="order-card d-flex gap-3 align-items-center">
+        <img src="https://assets0.mirraw.com/images/12335285/D.NO.-1972_zoom.jpg?1710758240" class="order-img">
+
+        <div class="flex-grow-1">
+          <h5 class="fw-bold mb-1">Sarees</h5>
+          <p class="text-muted mb-1">Qty: 20</p>
+          <span class="status-box processing">Processing</span>
+        </div>
+
+        <p class="fw-bold">₹6499</p>
+      </div>
+    </div>
+
+    <!-- Cancelled -->
+    <div class="col-12">
+      <div class="order-card d-flex gap-3 align-items-center">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab" class="order-img">
+
+        <div class="flex-grow-1">
+          <h5 class="fw-bold mb-1">Men's Denim Jacket</h5>
+          <p class="text-muted mb-1">Size: XL | Qty: 5</p>
+          <span class="status-box cancelled">Cancelled</span>
+        </div>
+
+        <p class="fw-bold">₹6599</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center p-3">
+  &copy; 2025 Clothing Store | All Rights Reserved
+</footer>
+
+</body>
+</html>

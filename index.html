@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fabric Forge</title>
+
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="icon"
+        href="https://media.licdn.com/dms/image/v2/D560BAQHAqylp7JObNA/company-logo_200_200/B56Zk5p38rKIAI-/0/1757608903441/fray_forge_logo?e=2147483647&v=beta&t=y9qjgbUCh75qQYKczF4IFmmqphC8XGfT0XAn8q9m66Q">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f6fa;
+        }
+
+        /* Sidebar (Desktop) */
+        .sidebar {
+            background: #111;
+            min-height: 100vh;
+            color: white;
+            padding-top: 30px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #ff6f00;
+        }
+
+        /* Inventory card styling */
+        .inventory-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .inventory-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Status badges */
+        .status-box {
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: white;
+            display: inline-block;
+        }
+
+        .in-stock {
+            background: #2e7d32;
+        }
+
+        .low-stock {
+            background: #ff6f00;
+        }
+
+        .out-stock {
+            background: #c62828;
+        }
+
+        /* Cards */
+        #dashboard .card {
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+        }
+
+        #dashboard .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Mobile fixes */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+
+        /* Background */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: url("https://image.slidesdocs.com/responsive-images/background/decorative-textured-abstract-watercolor-in-pastel-pink-blue-and-turquoise-tones-powerpoint-background_81bac66a20__960_540.jpg") no-repeat center center/cover;
+            position: relative;
+        }
+
+        .off-link {
+            display: block;
+            padding: 12px 18px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .off-link:hover {
+            background: #ff6f00;
+            color: #fff;
+            transform: translateX(5px);
+        }
+
+        /* Dark overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: -1;
+        }
+
+        /* Collection card styling */
+        #dashboard .card {
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.92);
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: 0.3s;
+        }
+
+        /* Image same height for all */
+        #dashboard .card img {
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* Hover zoom + glow */
+        #dashboard .card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 8px 30px rgba(255, 111, 0, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Menu Button -->
+    <button class="btn btn-dark mobile-menu-btn m-3" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar">
+        ☰ Menu
+    </button>
+
+    <!-- Offcanvas Sidebar for Mobile -->
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="mobileSidebar">
+        <div class="offcanvas-header">
+            <img src="https://media.licdn.com/dms/image/v2/D560BAQHAqylp7JObNA/company-logo_200_200/B56Zk5p38rKIAI-/0/1757608903441/fray_forge_logo?e=2147483647&v=beta&t=y9qjgbUCh75qQYKczF4IFmmqphC8XGfT0XAn8q9m66Q"
+                width="45" class="rounded me-2">
+            <h5 class="offcanvas-title">Fabric Forge</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+
+        <div class="offcanvas-body">
+
+            <!-- MOBILE MENU LINKS (Improved) -->
+            <a href="./dashboard.html" class="off-link">Dashboard</a>
+            <a href="./products.html" class="off-link">Products</a>
+            <a href="./orders.html" class="off-link">Orders</a>
+            <a href="./suppliers.html" class="off-link">Suppliers</a>
+            <a href="./payments.html" class="off-link">Payments</a>
+            <a href="./contacts.html" class="off-link">Contact</a>
+            <a href="./profile.html" class="off-link">Profile</a>
+
+        </div>
+    </div>
+
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <!-- Sidebar Desktop -->
+            <div class="col-md-2 sidebar d-none d-md-block">
+                <a href=""><img src="" alt="">
+                    <h4 class="text-center mb-4 fw-bold">Fabric Forge</h4>
+                </a>
+                <a href="./dashboard.html">Dashboard</a>
+                <a href="./products.html">Products</a>
+                <a href="./orders.html">Orders</a>
+                <a href="./suppliers.html">Suppliers</a>
+                <a href="./payments.html">Payments</a>
+                <a href="./contacts.html">Contact</a>
+                <a href="./profile.html">Profile</a>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 p-4">
+
+                <h2 class="fw-bold mb-4">Clothing Store</h2>
+
+                <!-- Collection Section -->
+                <section id="dashboard" class="container my-5">
+                    <h2 class="text-center mb-4 fw-bold text-white">Collection</h2>
+
+                    <div class="row justify-content-center">
+
+                        <!-- Kids Wear -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card p-3 text-center">
+                                <img src="https://infashionbusiness.com/upload/1710851671182.jpg">
+                                <h5 class="card-title mt-3">Kids Wear</h5>
+                            </div>
+                        </div>
+
+                        <!-- Winter Collection -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card p-3 text-center">
+                                <img
+                                    src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRV0Qun9DRWObH7eHogQqJdpfvDfMdZzTQj1Q&s">
+                                <h5 class="card-title mt-3">Winter Collection</h5>
+                            </div>
+                        </div>
+
+                        <!-- Mens Wear -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card p-3 text-center">
+                                <img
+                                    src="https://5.imimg.com/data5/SELLER/Default/2025/3/494050975/FD/TM/FA/45027610/wall-mounted-clothes-display-rack-500x500.jpg">
+                                <h5 class="card-title mt-3">Mens Wear</h5>
+                            </div>
+                        </div>
+
+                        <!-- Wedding Wear -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card p-3 text-center">
+                                <img
+                                    src="https://static.wixstatic.com/media/dce362_3a9c97ae83e24f78b2114f025d31ec94~mv2.png">
+                                <h5 class="card-title mt-3">Wedding Wear</h5>
+                            </div>
+                        </div>
+
+                        <!-- Saree Collection -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card p-3 text-center">
+                                <img src="https://www.pothys.com/cdn/shop/files/Final.jpg?v=1738758184">
+                                <h5 class="card-title mt-3">Saree Collection</h5>
+                            </div>
+                        </div>
+
+                        <!-- Western Wear -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card p-3 text-center">
+                                <img
+                                    src="https://5.imimg.com/data5/SELLER/Default/2025/8/539062399/ZH/KF/TW/4893780/women-western-wear-dresses-500x500.jpg">
+                                <h5 class="card-title mt-3">Western Wear</h5>
+                            </div>
+                        </div>
+
+                        <!-- Party Wear -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card p-3 text-center">
+                                <img
+                                    src="https://www.shutterstock.com/image-photo/romantic-couple-love-dancing-man-600nw-2108507804.jpg">
+                                <h5 class="card-title mt-3">Party Wear</h5>
+                            </div>
+                        </div>
+
+                        <!-- All Collection -->
+                        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                            <div class="card p-3 text-center">
+                                <img
+                                    src="https://thumbs.dreamstime.com/b/cluttered-closet-overflowing-clothes-items-explore-chaos-wardrobe-filled-abundance-clothing-shoes-personal-335648694.jpg">
+                                <h5 class="card-title mt-3">All Collection</h5>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <!-- Inventory Table -->
+                <div class="inventory-card">
+                    <h5 class="fw-bold mb-3">All Products</h5>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Product Name</th>
+                                    <th>Brand</th>
+                                    <th>Type</th>
+                                    <th>Stock</th>
+                                    <th>Price (₹)</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Men's Casual Shirt</td>
+                                    <td>Zudio</td>
+                                    <td>Shirt</td>
+                                    <td>50</td>
+                                    <td>₹8999</td>
+                                    <td><span class="status-box in-stock">In Stock</span></td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Women's Kurti</td>
+                                    <td>Westside</td>
+                                    <td>Kurti</td>
+                                    <td>10</td>
+                                    <td>₹999</td>
+                                    <td><span class="status-box low-stock">Low Stock</span></td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Kids Winter Jacket</td>
+                                    <td>Style Union</td>
+                                    <td>Jacket</td>
+                                    <td>500</td>
+                                    <td>₹89,999</td>
+                                    <td><span class="status-box in-stock">In Stock</span></td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Wedding Collection</td>
+                                    <td>Manyavar</td>
+                                    <td>Sarees / Kurthas</td>
+                                    <td>0</td>
+                                    <td>₹0</td>
+                                    <td><span class="status-box out-stock">Out of Stock</span></td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Western Wear</td>
+                                    <td>Trends</td>
+                                    <td>Jeans / Skirt / Trousers</td>
+                                    <td>60</td>
+                                    <td>₹12999</td>
+                                    <td><span class="status-box in-stock">In Stock</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Inventory Summary -->
+                <div class="row g-4 mt-4 mb-5">
+                    <div class="col-md-3 col-sm-6">
+                        <div class="inventory-card text-center bg-primary text-white">
+                            <h6>Total Products</h6>
+                            <h3>630</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="inventory-card text-center bg-success text-white">
+                            <h6>In Stock</h6>
+                            <h3>610</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="inventory-card text-center bg-warning text-white">
+                            <h6>Low Stock</h6>
+                            <h3>10</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                        <div class="inventory-card text-center bg-danger text-white">
+                            <h6>Out of Stock</h6>
+                            <h3>10</h3>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white pt-5 pb-3 mt-5">
+
+        <div class="container">
+
+            <div class="row">
+
+                <!-- Store Locations -->
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <h5 class="fw-bold mb-3">Store Locations</h5>
+                    <p class="mb-1">📍 Mumbai</p>
+                    <p class="mb-1">📍 Delhi</p>
+                    <p class="mb-1">📍 Bengaluru</p>
+                    <p class="mb-1">📍 Hyderabad</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <a href="./dashboard.html" class="text-white text-decoration-none d-block mb-2">Dashboard</a>
+                    <a href="./products.html" class="text-white text-decoration-none d-block mb-2">Products</a>
+                    <a href="./orders.html" class="text-white text-decoration-none d-block mb-2">Orders</a>
+                    <a href="./profile.html" class="text-white text-decoration-none d-block">Profile</a>
+                </div>
+
+                <!-- Support -->
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <h5 class="fw-bold mb-3">Customer Support</h5>
+                    <p class="mb-1">📞 +91 9876543210</p>
+                    <p class="mb-1">📧 support@clothingstore.com</p>
+                    <p class="mb-1">⌚ Mon–Sat: 10AM – 8PM</p>
+                </div>
+
+                <!-- Social Media Icons -->
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <h5 class="fw-bold mb-3">Follow Us</h5>
+                    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="28"
+                            class="me-2"></a>
+                    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" width="28"
+                            class="me-2"></a>
+                    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="28"
+                            class="me-2"></a>
+                    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" width="28"></a>
+                </div>
+
+            </div>
+
+            <hr class="border-secondary">
+
+            <!-- Bottom -->
+            <div class="text-center mt-3">
+                &copy; 2025 Clothing Store | All Rights Reserved
+            </div>
+
+        </div>
+
+    </footer>
+
+
+</body>
+
+</html>

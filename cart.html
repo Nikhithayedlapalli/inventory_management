@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your Cart - Clothing Store</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f5f7;
+            font-family: "Poppins", sans-serif;
+        }
+
+        .cart-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+        }
+
+        .cart-item-img {
+            width: 90px;
+            border-radius: 10px;
+        }
+
+        .qty-box {
+            width: 65px;
+            border-radius: 8px;
+            padding: 5px;
+        }
+
+        .remove-btn {
+            font-size: 14px;
+        }
+
+        .checkout-btn {
+            background: #ff6f00;
+            border: none;
+        }
+
+        .checkout-btn:hover {
+            background: #e66400;
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+        }
+
+        .footer {
+            background: #111;
+            color: white;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <nav class="navbar navbar-dark bg-dark px-4 py-3">
+        <a class="navbar-brand fw-bold" href="#">Clothing Store</a>
+        <a href="#" class="btn btn-warning">Continue Shopping</a>
+    </nav>
+
+    <div class="container my-5">
+        <h2 class="fw-bold mb-4 text-center">Your Shopping Cart</h2>
+
+        <div class="row">
+
+            <!-- Cart Items -->
+            <div class="col-lg-8 mb-4">
+                <div class="cart-card">
+
+                    <!-- ITEM 1 -->
+                    <div class="row mb-4 align-items-center">
+                        <div class="col-3">
+                            <img src="https://5.imimg.com/data5/SELLER/Default/2025/3/494050975/FD/TM/FA/45027610/wall-mounted-clothes-display-rack-500x500.jpg" class="cart-item-img">
+                        </div>
+                        <div class="col-5">
+                            <h6 class="fw-bold mb-1">Men's Casual Shirt</h6>
+                            <p class="text-muted mb-1">Brand: Zudio</p>
+                            <button class="btn btn-sm btn-outline-danger remove-btn">Remove</button>
+                        </div>
+                        <div class="col-2">
+                            <input type="number" value="1" min="1" class="form-control qty-box">
+                        </div>
+                        <div class="col-2 text-end">
+                            <h6 class="fw-bold">₹8999</h6>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- ITEM 2 -->
+                    <div class="row mb-4 align-items-center">
+                        <div class="col-3">
+                            <img src="https://infashionbusiness.com/upload/1710851671182.jpg" class="cart-item-img">
+                        </div>
+                        <div class="col-5">
+                            <h6 class="fw-bold mb-1">Women's Kurti</h6>
+                            <p class="text-muted mb-1">Brand: Westside</p>
+                            <button class="btn btn-sm btn-outline-danger remove-btn">Remove</button>
+                        </div>
+                        <div class="col-2">
+                            <input type="number" value="2" min="1" class="form-control qty-box">
+                        </div>
+                        <div class="col-2 text-end">
+                            <h6 class="fw-bold">₹999</h6>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- ITEM 3 -->
+                    <div class="row mb-2 align-items-center">
+                        <div class="col-3">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRV0Qun9DRWObH7eHogQqJdpfvDfMdZzTQj1Q&s" class="cart-item-img">
+                        </div>
+                        <div class="col-5">
+                            <h6 class="fw-bold mb-1">Kids Winter Jacket</h6>
+                            <p class="text-muted mb-1">Brand: Style Union</p>
+                            <button class="btn btn-sm btn-outline-danger remove-btn">Remove</button>
+                        </div>
+                        <div class="col-2">
+                            <input type="number" value="1" min="1" class="form-control qty-box">
+                        </div>
+                        <div class="col-2 text-end">
+                            <h6 class="fw-bold">₹89999</h6>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="col-lg-4">
+                <div class="summary-card">
+                    <h5 class="fw-bold mb-3">Order Summary</h5>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Subtotal</span>
+                        <span>₹99,997</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Shipping</span>
+                        <span>₹199</span>
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>Tax (5%)</span>
+                        <span>₹500</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <h6 class="fw-bold">Total</h6>
+                        <h5 class="fw-bold text-success">₹1,00,696</h5>
+                    </div>
+
+                    <button class="btn checkout-btn text-white w-100 py-2 fs-5">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer text-center">
+        © 2025 Clothing Store | Mumbai • Delhi • Bengaluru • Hyderabad
+    </footer>
+
+</body>
+
+</html>
